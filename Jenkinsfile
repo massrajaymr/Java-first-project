@@ -44,5 +44,11 @@ pipeline {
                 bat 'java -jar target\\java-first-project-1.0-SNAPSHOT.jar'
             }
         }
+
+	 post {
+        always {
+            echo 'Pipeline execution completed'
+             }
+   	 }
     }
 }
