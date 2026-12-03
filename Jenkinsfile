@@ -1,4 +1,4 @@
-pipeline {
+peline {
     agent any
 
     tools {
@@ -6,32 +6,41 @@ pipeline {
         maven 'maven310'
     }
 
+    environment {
+        APP_NAME = 'java-first-project'
+        ENVIRONMENT_NAME = 'DEV'
+        VERSION = '1.0-SNAPSHOT'
+    }
+
     stages {
 
         stage('Build') {
             steps {
-                echo 'Compiling Java Application'
+                echo "Building ${APP_NAME}"
                 bat 'mvn clean compile'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Running Unit Tests'
+                echo "Testing ${APP_NAME}"
                 bat 'mvn test'
             }
         }
 
         stage('Package') {
             steps {
-                echo 'Creating JAR File'
+                echo "Packaging ${APP_NAME}"
                 bat 'mvn package'
             }
         }
 
         stage('Deploy') {
             steps {
-                echo 'Executing Java Application'
+                echo "Deploying ${APP_NAME}"
+                echo "Environment: ${ENVIRONMENT_NAME}"
+                echo "Version: ${VERSION}"
+
                 bat 'java -jar target\\java-first-project-1.0-SNAPSHOT.jar'
             }
         }
