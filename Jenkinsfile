@@ -1,4 +1,5 @@
-pipeline {
+
+peline {
     agent any
 
     tools {
@@ -44,11 +45,20 @@ pipeline {
                 bat 'java -jar target\\java-first-project-1.0-SNAPSHOT.jar'
             }
         }
-
-	 post {
-        always {
-            echo 'Pipeline execution completed'
-             }
-   	 }
     }
+
+    post {
+        success {
+            echo 'SUCCESS: Application built and executed'
+        }
+
+        failure {
+            echo 'FAILURE: Please check the console output'
+        }
+
+        always {
+            echo 'Pipeline execution finished'
+        }
+    }
+}
 }
