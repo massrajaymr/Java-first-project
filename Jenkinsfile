@@ -2,7 +2,7 @@ pipeline {
     agent any
     tools {
         jdk 'JDK21'
-        maven 'Maven3'
+        maven 'maven310'
     }
     stages {
         stage('Build') {
